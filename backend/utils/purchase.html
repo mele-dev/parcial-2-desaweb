@@ -1,0 +1,55 @@
+<div
+  style="
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    color: #333;
+  "
+>
+  <h2 style="color: #4caf50">¡Gracias por tu compra!</h2>
+  <p>Hola {{userName}}!</p>
+  <p>
+    Tu compra ha sido procesada exitosamente. A continuación encontrarás los detalles
+    de tu pedido:
+  </p>
+  
+  <div style="
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+  ">
+    <h3 style="color: #333; margin-top: 0;">Detalles de la compra</h3>
+    <p><strong>ID de venta:</strong> {{saleId}}</p>
+    <p><strong>Fecha:</strong> {{date}}</p>
+    <p><strong>Total de productos:</strong> {{quantity}}</p>
+    <p><strong>Total pagado:</strong> ${{total}}</p>
+  </div>
+
+  <div style="
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+  ">
+    <h3 style="color: #333; margin-top: 0;">Productos comprados</h3>
+    {{productsHtml}}
+  </div>
+
+  <p>
+    ¡Esperamos que disfrutes de tu compra! Si tenés alguna pregunta o necesitás
+    ayuda, no dudes en contactarnos.
+  </p>
+
+  <hr style="margin: 20px 0" />
+  <p style="font-size: 14px; color: #666">
+    Este es un email automático de confirmación de compra. Si no realizaste
+    esta compra, por favor contactanos inmediatamente.
+  </p>
+  <p style="margin-top: 30px">¡Gracias por elegirnos!<br />El equipo de Soleil</p>
+</div>

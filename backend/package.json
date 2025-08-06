@@ -1,0 +1,51 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "This project was bootstrapped with Fastify-CLI.",
+  "main": "dist/server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test test/**/*.test.js",
+    "dev": "tsc && concurrently -k -p \"[{name}]\" -n \"TypeScript,fastify\" -c \"yellow.bold,cyan.bold\" \"tsc -w\" \"node --watch dist/server.js\"",
+    "start": "tsc && node --watch dist/server.js",
+    "build:ts": "tsc",
+    "build:watch": "tsc --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/autoload": "^6.0.0",
+    "@fastify/jwt": "^9.1.0",
+    "@fastify/multipart": "^9.0.3",
+    "@fastify/oauth2": "^8.1.2",
+    "@fastify/sensible": "^6.0.3",
+    "@fastify/swagger": "^9.5.1",
+    "@fastify/swagger-ui": "^5.2.3",
+    "@fastify/type-provider-typebox": "^5.2.0",
+    "@fastify/websocket": "^11.2.0",
+    "@sinclair/typebox": "^0.34.38",
+    "fastify": "^5.4.0",
+    "fastify-cli": "^7.4.0",
+    "fastify-plugin": "^4.5.0",
+    "nodemailer": "^7.0.5",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.14",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pg": "^8.15.4",
+    "concurrently": "^9.2.0",
+    "@types/ws": "^8.18.1",
+    "nodemon": "^3.1.10",
+    "pino-pretty": "^13.0.0",
+    "swagger-themes": "^1.4.3",
+    "swagger-ui-themes": "^3.0.1",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

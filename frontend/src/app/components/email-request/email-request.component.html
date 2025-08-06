@@ -1,0 +1,48 @@
+<ion-content class="ion-padding" scroll-y="false">
+  <ion-grid>
+    <ion-row class="ion-align-items-center ion-justify-content-center">
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title class="ion-text-center"
+              >Recuperar contraseña</ion-card-title
+            >
+          </ion-card-header>
+
+          <ion-card-content>
+            <p>
+              Por favor, ingresa el correo electrónico que tienes registrado en
+              nuestra plataforma.
+            </p>
+
+            <ion-input
+              class="ion-margin-top"
+              fill="outline"
+              label="Email"
+              label-placement="stacked"
+              name="email"
+              [(ngModel)]="email"
+              required
+            ></ion-input>
+            <ion-text>{{this.resultMessage()}}</ion-text>
+            <ion-button
+              expand="block"
+              class="ion-margin-top"
+              (click)="solicitar()"
+            >
+              Enviar
+            </ion-button>
+            <ion-button
+              fill="clear"
+              expand="block"
+              class="ion-margin-top"
+              routerLink="/login"
+            >
+              Cancelar
+            </ion-button>
+          </ion-card-content></ion-card
+        >
+      </ion-col></ion-row
+    ></ion-grid
+  ></ion-content
+>

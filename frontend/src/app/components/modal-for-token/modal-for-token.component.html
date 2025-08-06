@@ -1,0 +1,67 @@
+<ion-content class="ion-padding" scroll-y="false">
+  <ion-grid>
+    <ion-row class="ion-align-items-center ion-justify-content-center">
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title class="ion-text-center"
+              >Revisa tu correo!</ion-card-title
+            >
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-input
+              class="ion-margin-top"
+              fill="outline"
+              label="Token"
+              label-placement="stacked"
+              name="token"
+              [(ngModel)]="token"
+              required
+            ></ion-input>
+            <ion-input
+              class="ion-margin-top"
+              fill="outline"
+              label="Nueva contraseña"
+              label-placement="stacked"
+              type="password"
+              name="newPassword"
+              [(ngModel)]="newPassword"
+              required
+              ><ion-input-password-toggle slot="end"></ion-input-password-toggle
+            ></ion-input>
+            <ion-input
+              class="ion-margin-top"
+              fill="outline"
+              label="Repetir contraseña"
+              label-placement="stacked"
+              type="password"
+              name="repeatedPassword"
+              [(ngModel)]="repeatedPassword"
+              required
+            >
+              <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+            </ion-input>
+            <ion-text>{{ this.resultMessage() }}</ion-text>
+            <br />
+            <ion-button
+              expand="block"
+              class="ion-margin-top"
+              (click)="guardar()"
+            >
+              Guardar
+            </ion-button>
+            <ion-button
+              expand="block"
+              class="ion-margin-top"
+              fill="clear"
+              routerLink="/login"
+            >
+              Cancelar
+            </ion-button>
+          </ion-card-content></ion-card
+        >
+      </ion-col></ion-row
+    ></ion-grid
+  ></ion-content
+>

@@ -1,0 +1,1 @@
+{"version":3,"file":"websocket.js","sourceRoot":"","sources":["../../../src/plugins/websocket.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,MAAM,gBAAgB,CAAC;AAChC,OAAO,SAAqC,MAAM,oBAAoB,CAAC;AAEvE,eAAe,EAAE,CAA2B,KAAK,EAAE,OAAO,EAAE,EAAE;IAC1D,OAAO,CAAC,QAAQ,CAAC,SAAS,CAAC,CAAC;AAChC,CAAC,CAAC,CAAC"}

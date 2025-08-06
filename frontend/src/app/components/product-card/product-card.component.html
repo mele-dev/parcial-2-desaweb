@@ -1,0 +1,76 @@
+<ion-card>
+  @if(this.hasPicture()){
+  <ion-img [src]="this.pictureSrc()"></ion-img>}
+  <ion-card-header>
+    <ion-card-title>{{ product.name }}</ion-card-title>
+    <ion-card-subtitle>
+      {{ product.category }}
+    </ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>{{ product.description }}</p>
+    <p><strong>Precio:</strong> {{ product.price | currency : "UYU" }}</p>
+    @if(!this.isAdmin() && isLoggedIn){
+    <ion-button fill="outline" color="primary" (click)="onAddToCart()"
+      >Agregar al carrito</ion-button
+    >
+    }@else if (this.isAdmin()) {
+    <ion-badge
+      [color]="product.stock > 5 ? 'tertiary' : 'danger'"
+      slot="end"
+      size="default"
+      >Stock: {{ product.stock }}</ion-badge
+    >
+    <br />
+    <ion-badge
+      [color]="product.enabled ? 'secondary' : 'danger'"
+      slot="end"
+      size="default"
+      >{{ product.enabled ? "Mostrandose en pagina" : "Oculto" }}</ion-badge
+    >
+
+    <ion-buttons
+      slot="end"
+      class="ion-justify-content-center ion-align-items-center"
+    >
+      <ion-button
+        shape="round"
+        fill="clear"
+        color="warning"
+        (click)="makePhoto()"
+        size="small"
+        slot="icon-only"
+        ><ion-icon name="image-outline" slot="icon-only"></ion-icon
+      ></ion-button>
+      <ion-button
+        shape="round"
+        fill="clear"
+        color="primary"
+        [routerLink]="['/product-form/' + product.product_id]"
+        size="small"
+      >
+        <ion-icon name="pencil-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <ion-button
+        shape="round"
+        fill="clear"
+        color="danger"
+        (click)="onDeleteProduct()"
+        size="small"
+      >
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    }
+  </ion-card-content>
+</ion-card>
+
+<ion-alert
+  [isOpen]="showDeleteAlert()"
+  header="Confirmar eliminación"
+  message="¿Estás seguro de que quieres borrar el producto? Esta acción no se puede deshacer."
+  [buttons]="deleteAlertButtons"
+></ion-alert>

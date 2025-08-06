@@ -1,0 +1,106 @@
+<ion-content class="ion-padding">
+  <ion-grid>
+    <ion-row class="ion-align-items-center ion-justify-content-center">
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title class="ion-text-center">
+              {{ productId ? "Editar producto" : "Crear producto" }}
+            </ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <form>
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Nombre"
+                label-placement="stacked"
+                name="name"
+                [(ngModel)]="name"
+                required
+              ></ion-input>
+
+              <ion-textarea
+                class="ion-margin-top"
+                fill="outline"
+                label="Descripción"
+                label-placement="stacked"
+                name="description"
+                [(ngModel)]="description"
+              ></ion-textarea>
+
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Precio"
+                label-placement="stacked"
+                type="number"
+                name="price"
+                [(ngModel)]="price"
+                required
+              ></ion-input>
+
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Stock"
+                label-placement="stacked"
+                type="number"
+                name="stock"
+                [(ngModel)]="stock"
+                required
+              ></ion-input>
+
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Categoría"
+                label-placement="stacked"
+                name="category"
+                [(ngModel)]="category"
+              ></ion-input>
+
+              <ion-button
+                class="ion-margin-top"
+                expand="block"
+                fill="clear"
+                color="primary"
+                (click)="makePhoto(this.name())"
+                ><ion-text
+                  >Toma o sube una foto (Opcional)</ion-text
+                ></ion-button
+              >
+
+              <ion-item lines="none">
+                <ion-label>Disponible</ion-label>
+                <ion-toggle
+                  slot="end"
+                  [(ngModel)]="enabled"
+                  name="enabled"
+                ></ion-toggle>
+              </ion-item>
+
+              <ion-button
+                expand="block"
+                (click)="onSubmit()"
+                class="ion-margin-top"
+              >
+                Guardar
+              </ion-button>
+
+              <ion-button
+                expand="block"
+                fill="clear"
+                routerLink="/home"
+                class="ion-margin-top"
+              >
+                Cancelar
+              </ion-button>
+            </form>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

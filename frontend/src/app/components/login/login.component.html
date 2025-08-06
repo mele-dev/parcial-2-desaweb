@@ -1,0 +1,67 @@
+<ion-content class="ion-padding">
+  <form>
+    <ion-grid
+      class="ion-justify-content-center ion-align-items-center"
+    >
+      <ion-row class="ion-justify-content-center">
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title class="ion-text-center"
+                >Iniciar sesión</ion-card-title
+              >
+            </ion-card-header>
+            <ion-card-content>
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Email"
+                label-placement="stacked"
+                name="email"
+                [(ngModel)]="email"
+                required
+              >
+              </ion-input>
+
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Contraseña"
+                label-placement="stacked"
+                type="password"
+                name="password"
+                [(ngModel)]="password"
+                required
+              >
+                <ion-input-password-toggle
+                  slot="end"
+                ></ion-input-password-toggle>
+              </ion-input>
+
+              <ion-text>{{ this.resultMessage() }}</ion-text>
+              <ion-text
+                >¿No recuerdas tu contraseña?
+                <a routerLink="/password">Solicitar recuperación</a></ion-text
+              >
+              <ion-button
+                expand="block"
+                class="ion-margin-top"
+                (click)="onSubmit()"
+              >
+                Ingresar
+              </ion-button>
+              <app-google-button></app-google-button>
+              <ion-button
+                expand="block"
+                class="ion-margin-top"
+                fill="clear"
+                routerLink="/register"
+                >Crear cuenta</ion-button
+              >
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </form>
+</ion-content>

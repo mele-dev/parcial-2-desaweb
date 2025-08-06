@@ -1,0 +1,33 @@
+<ion-content>
+  @if(this.currentUser.value()?.is_admin){
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size="auto">
+        <ion-button routerLink="/product-form" fill="outline" color="warning">
+          agregar nuevo producto
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  }
+  <ion-grid>
+    <ion-row>
+      @if(this.currentUser.value()?.is_admin){ @for (product of
+      this.allProducts(); track product.product_id) {
+      <ion-col size="12" size-md="6" size-lg="4">
+        <app-product-card
+          [product]="product"
+          (productDeleted)="onProductDeleted($event)"
+        ></app-product-card>
+      </ion-col>
+      } } @else { @for (product of this.availablesProducts(); track
+      product.product_id) {
+      <ion-col size="12" size-md="6" size-lg="4">
+        <app-product-card
+          [product]="product"
+          (productDeleted)="onProductDeleted($event)"
+        ></app-product-card> </ion-col
+      >} }
+    </ion-row>
+  </ion-grid>
+</ion-content>

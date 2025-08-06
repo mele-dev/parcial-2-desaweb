@@ -1,0 +1,186 @@
+<ion-content class="ion-padding" scroll-y="false">
+  <ion-grid>
+    <ion-row class="ion-align-items-center ion-justify-content-center">
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title class="ion-text-center">{{
+              this.userId ? "Modificar datos del usuario" : "Crear cuenta"
+            }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <form>
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Nombre"
+                label-placement="stacked"
+                name="name"
+                #idname="ngModel"
+                [(ngModel)]="name"
+                required
+                maxlength="100"
+                minlength="3"
+              >
+              </ion-input>
+              <p class="ion-text-color-danger">{{ idname.errors | errors }}</p>
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Correo"
+                label-placement="stacked"
+                type="email"
+                name="email"
+                [(ngModel)]="email"
+                required
+                maxlength="100"
+                #idemail="ngModel"
+              >
+              </ion-input>
+              <p class="ion-text-color-danger">{{ idemail.errors | errors }}</p>
+              @if (!this.userId) {
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Contraseña"
+                label-placement="stacked"
+                type="password"
+                name="password"
+                [(ngModel)]="password"
+                required
+                maxlength="255"
+                minlength="8"
+                #idpassword="ngModel"
+                ><ion-input-password-toggle
+                  slot="end"
+                ></ion-input-password-toggle>
+              </ion-input>
+              <p class="ion-text-color-danger">
+                {{ idpassword.errors | errors }}
+              </p>
+              }
+              <ion-text>{{ this.resultMessage() }}</ion-text>
+              <ion-button
+                expand="block"
+                (click)="onSubmit()"
+                class="ion-margin-top"
+              >
+                {{ this.userId ? "Guardar cambios" : "Registrarse" }}
+              </ion-button>
+
+              @if(this.userId){
+              <ion-button
+                expand="block"
+                fill="outline"
+                (click)="toggleChangePassword()"
+                class="ion-margin-top"
+              >
+                {{ showChangePassword() ? "Cancelar cambio de contraseña" : "Cambiar contraseña" }}
+              </ion-button>
+
+              @if(showChangePassword()) {
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Contraseña actual"
+                label-placement="stacked"
+                type="password"
+                name="currentPassword"
+                [(ngModel)]="currentPassword"
+                required
+                #idCurrentPassword="ngModel"
+                ><ion-input-password-toggle
+                  slot="end"
+                ></ion-input-password-toggle>
+              </ion-input>
+              <p class="ion-text-color-danger">{{ idCurrentPassword.errors | errors }}</p>
+
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Nueva contraseña"
+                label-placement="stacked"
+                type="password"
+                name="newPassword"
+                [(ngModel)]="newPassword"
+                required
+                minlength="8"
+                #idNewPassword="ngModel"
+                ><ion-input-password-toggle
+                  slot="end"
+                ></ion-input-password-toggle>
+              </ion-input>
+              <p class="ion-text-color-danger">{{ idNewPassword.errors | errors }}</p>
+
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Confirmar nueva contraseña"
+                label-placement="stacked"
+                type="password"
+                name="confirmPassword"
+                [(ngModel)]="confirmPassword"
+                required
+                minlength="8"
+                #idConfirmPassword="ngModel"
+                ><ion-input-password-toggle
+                  slot="end"
+                ></ion-input-password-toggle>
+              </ion-input>
+              <p class="ion-text-color-danger">{{ idConfirmPassword.errors | errors }}</p>
+
+              <ion-text color="danger">{{ this.passwordMessage() }}</ion-text>
+
+              <ion-button
+                expand="block"
+                (click)="onChangePassword()"
+                class="ion-margin-top"
+                color="success"
+              >
+                Confirmar cambio de contraseña
+              </ion-button>
+              }
+
+              <ion-button
+                expand="block"
+                fill="outline"
+                color="danger"
+                (click)="onDeleteAccount()"
+                class="ion-margin-top"
+              >
+                Borrar cuenta
+              </ion-button>
+
+              <ion-button
+                expand="block"
+                fill="clear"
+                routerLink="/home"
+                class="ion-margin-top"
+              >
+                Cancelar
+              </ion-button>
+              } @else {
+              <ion-button
+                expand="block"
+                fill="clear"
+                routerLink="/login"
+                class="ion-margin-top"
+              >
+                Ya tengo cuenta
+              </ion-button>
+              }
+            </form>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-alert
+    [isOpen]="showDeleteAlert()"
+    header="Confirmar eliminación"
+    message="¿Estás seguro de que quieres borrar tu cuenta? Esta acción no se puede deshacer."
+    [buttons]="deleteAlertButtons"
+  ></ion-alert>
+</ion-content>

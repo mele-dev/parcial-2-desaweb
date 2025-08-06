@@ -1,0 +1,136 @@
+<ion-content class="ion-padding">
+  @if (!this.isAdmin()) { @if (this.usersPurchases.isLoading()) {
+  <ion-grid class="ion-justify-content-center ion-align-items-center">
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <ion-col size="12" class="ion-text-center">
+        <ion-spinner name="lines"></ion-spinner>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  } @else if (this.usersPurchases.value()?.length === 0) {
+  <ion-text color="medium">
+    <p class="ion-text-center">No has realizado compras aún :/</p>
+  </ion-text>
+  } @else {
+  <ion-grid>
+    <ion-row>
+      @for (sale of this.usersPurchases.value(); track $index) {
+      <ion-col
+        size="12"
+        size-md="6"
+        size-lg="4"
+        class="ion-align-items-center ion-text-center"
+      >
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle class="ion-text-center"
+              >Compra realizada el</ion-card-subtitle
+            >
+            <ion-card-title class="ion-text-center"
+              >{{ sale.sale.date }}</ion-card-title
+            >
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-grid>
+              <ion-row>
+                <ion-col size="12">
+                  <ion-title color="secondary"
+                    ><strong>Productos</strong></ion-title
+                  >
+                  @for (prod of sale.products; track $index) {
+                  <ion-label
+                    ><strong>Producto {{$index + 1}}: </strong> {{ prod.name
+                    }}</ion-label
+                  >
+                  <br />
+                  <ion-label
+                    ><strong>Precio producto {{$index + 1}}: </strong>
+                    {{prod.price}}</ion-label
+                  >
+                  <br />
+                  <br />
+                  }
+                  <ion-title color="secondary"
+                    ><strong>Resumen</strong></ion-title
+                  >
+                  <ion-label
+                    ><strong>Cantidad total de productos:</strong> {{
+                    sale.sale.quantity }}</ion-label
+                  >
+                  <br />
+                  <ion-label
+                    ><strong>Precio total:</strong> {{ sale.sale.total |
+                    currency: "UYU"}}</ion-label
+                  >
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+  } } @else { @if(this.allSales.value()?.length === 0){
+  <p class="ion-text-center">No se han registrado compras aún.</p>
+  }
+  <ion-grid>
+    <ion-row>
+      @for (sale of this.allSales.value(); track $index) {
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle
+              >Venta Nº {{ sale.sale.sale_id }}</ion-card-subtitle
+            >
+            <ion-card-title>
+              <ion-text>
+                <strong>Cliente:</strong> {{ sale.madeBy.name }}
+              </ion-text>
+            </ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-grid>
+              <ion-row>
+                <ion-col size="6">
+                  <ion-label>
+                    <p><strong>Contacto:</strong> {{ sale.madeBy.email }}</p>
+                  </ion-label>
+                </ion-col>
+                <ion-col size="6">
+                  <ion-label
+                    ><strong>Cantidad total de productos:</strong> {{
+                    sale.sale.quantity }}</ion-label
+                  >
+                  <br />
+                  <ion-label
+                    ><strong>Precio total:</strong> {{ sale.sale.total |
+                    currency: "UYU"}}</ion-label
+                  >
+                  <br />
+                  <br />
+                  @for (prod of sale.products; track $index) {
+                  <ion-label
+                    ><strong>Producto {{$index + 1}}: </strong> {{ prod.name
+                    }}</ion-label
+                  >
+                  <br />
+                  <ion-label
+                    ><strong>Precio producto {{$index + 1}}: </strong> {{
+                    prod.price }}</ion-label
+                  >
+                  <hr />
+                  }
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      }
+    </ion-row></ion-grid
+  >
+  }
+</ion-content>
