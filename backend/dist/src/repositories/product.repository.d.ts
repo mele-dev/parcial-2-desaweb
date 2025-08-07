@@ -2,6 +2,7 @@ import { CrudRepository } from "./crud.repository.js";
 import { Product } from "../schemas/product.schema.js";
 export declare class ProductRepository extends CrudRepository<Product> {
     getAll(): Promise<Product[]>;
+    getHotProducts(): Promise<Product[]>;
     getById(id: number): Promise<Product | null>;
     create(body: Product): Promise<Product>;
     update(body: Product): Promise<Product | null>;

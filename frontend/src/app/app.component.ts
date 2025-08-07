@@ -1,5 +1,5 @@
 import { Component, inject, resource, signal } from '@angular/core';
-import { MenuController } from '@ionic/angular/standalone';
+import { MenuController, IonBadge } from '@ionic/angular/standalone';
 import { RouterLink, Router } from '@angular/router';
 import {
   IonApp,
@@ -42,6 +42,7 @@ import {
 import { AuthService } from './services/auth.service';
 import { CartComponent } from './pages/cart/cart.component';
 import { WebsocketService } from './services/websocket.service';
+import { CartService } from './services/cart.service';
 
 @Component({
   selector: 'app-root',
@@ -64,7 +65,8 @@ import { WebsocketService } from './services/websocket.service';
     IonButton,
     IonTitle,
     CartComponent,
-    IonSearchbar
+    IonSearchbar,
+    IonBadge
 ],
 })
 export class AppComponent {
@@ -74,6 +76,7 @@ export class AppComponent {
 
   readonly SEARCH_DEBOUNCE_TIME_MS = 300;
   private readonly websocketService = inject(WebsocketService);
+  private readonly cartService = inject(CartService);
 
   public readonly currentUser = resource({
     params: this.websocketService.login,
@@ -84,6 +87,18 @@ export class AppComponent {
       return await this.authService.getCurrentUser();
     },
   });
+
+  public readonly cartProductsAmount = resource({
+    params: this.websocketService.carrito,
+    loader: async () => {
+      const cartAmount = (await this.cartService.getCart(Number(localStorage.getItem('user_id')))).quantity;
+      if (cartAmount) {
+        return cartAmount;
+      } else {
+        return 0;
+      }
+    }
+  })
 
   get isLoggedIn(): boolean {
     return this.authService.isThereSomeone();

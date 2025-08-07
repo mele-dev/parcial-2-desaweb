@@ -107,7 +107,7 @@ export class ProductFormComponent implements OnInit {
       price: parseFloat(this.price()),
       stock: parseInt(this.stock(), 10),
       category: this.category(),
-      enabled: this.enabled(),
+      enabled: this.enabled()
     };
 
     try {

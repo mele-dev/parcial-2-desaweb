@@ -20,7 +20,8 @@ create table products (
     price numeric not null,
     enabled BOOLEAN not null default true,
     picture text null,
-    category varchar(50) not null
+    category varchar(50) not null,
+    product_date varchar(10) not null default(NOW()::DATE::text)
 );
 
 create table sales(

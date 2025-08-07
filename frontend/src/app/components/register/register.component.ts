@@ -37,6 +37,7 @@ export class RegisterComponent implements OnInit {
   public name = signal<string>('');
   public email = signal<string>('');
   public password = signal<string>('');
+  public repeatPassword = signal<string>('');
 
   public showChangePassword = signal<boolean>(false);
   public currentPassword = signal<string>('');
@@ -111,6 +112,9 @@ export class RegisterComponent implements OnInit {
       }
     } else {
       // sino loguea
+      if (!this.validatePasswordsRegister()) {
+        return;
+      }
       try {
         await this.authService.register(userBody);
         this.router.navigate(['/login']);
@@ -146,6 +150,19 @@ export class RegisterComponent implements OnInit {
       return false;
     }
     this.passwordMessage.set('');
+    return true;
+  }
+
+  private validatePasswordsRegister(): boolean {
+    if (this.password() !== this.repeatPassword()) {
+      this.resultMessage.set('Las contraseñas no coinciden');
+      return false;
+    }
+    if (this.password().length < 8) {
+      this.resultMessage.set('La contraseña debe tener al menos 8 caracteres');
+      return false;
+    }
+    this.resultMessage.set('');
     return true;
   }
 

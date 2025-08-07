@@ -66,7 +66,8 @@ export class CartProductRepository {
         p.enabled,
         p.category,
         p.picture,
-        p.stock
+        p.stock,
+        p.product_date
       FROM public.cart_products cp
       INNER JOIN public.products p ON cp.product_id = p.product_id
       WHERE cp.cart_id = $1;`,

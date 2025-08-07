@@ -1,0 +1,13 @@
+<ion-content>
+  <p class="ion-text-center">Estos son los ultimos 3 productos que lanzamos!</p>
+  <ion-grid>
+    <ion-row>
+      @for (product of this.hotProducts.value(); track $index) {
+        <ion-col size="12" size-md="6" size-lg="4">
+          <app-product-card
+            [product]="product"
+          ></app-product-card> </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-content>

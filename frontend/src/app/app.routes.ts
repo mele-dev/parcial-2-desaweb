@@ -19,6 +19,11 @@ export const routes: Routes = [
       import('./pages/cart/cart.component').then((m) => m.CartComponent),
   },
   {
+    path: 'novedades',
+    loadComponent: () =>
+      import('./pages/novedades/novedades.component').then((m) => m.NovedadesComponent),
+  },
+  {
     path: 'user-profile',
     canActivate: [authGuard],
     loadComponent: () =>

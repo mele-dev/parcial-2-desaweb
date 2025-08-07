@@ -42,9 +42,9 @@
           }}</ion-label>
         </ion-item>
 
-        @if (this.currentUser.value()?.is_admin) {
-          <ion-item [button]="true" routerLink="/suplantate-user">
-            <ion-label>Usuarios para emular sesion</ion-label>
+        @if (!this.currentUser.value()?.is_admin) {
+          <ion-item [button]="true" routerLink="/novedades">
+            <ion-label>Productos novedosos!</ion-label>
           </ion-item>
         }
 
@@ -76,7 +76,11 @@
        @if (isLoggedIn && !this.currentUser.value()?.is_admin) {
         <ion-buttons slot="end">
           <ion-button fill="clear" (click)="openCartMenu()">
-            <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+            @if (cartProductsAmount.value()) {
+              <ion-badge slot="start">{{ cartProductsAmount.value() }}</ion-badge>
+            } @else {
+              <ion-icon slot="icon-only" name="cart-outline"></ion-icon>
+            }
           </ion-button>
         </ion-buttons>
         }

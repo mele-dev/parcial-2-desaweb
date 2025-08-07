@@ -9,6 +9,11 @@ export class ProductRepository extends CrudRepository<Product> {
     return bdResponse.rows as Product[];
   }
 
+  async getHotProducts(): Promise<Product[]> {
+    const bdResponse = await pool.query("SELECT * FROM public.products order by product_date desc LIMIT 3;");
+    return bdResponse.rows as Product[];
+  }
+
   override async getById(id: number): Promise<Product | null> {
     const bdResponse = await pool.query(
       "SELECT * FROM public.products WHERE product_id = $1;",

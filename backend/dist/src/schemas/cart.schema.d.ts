@@ -12,6 +12,7 @@ export declare const CartSchema: import("@sinclair/typebox").TObject<{
         enabled: import("@sinclair/typebox").TBoolean;
         category: import("@sinclair/typebox").TString;
         picture: import("@sinclair/typebox").TOptional<import("@sinclair/typebox").TString>;
+        product_date: import("@sinclair/typebox").TString;
     }>>;
 }>;
 export type Cart = Static<typeof CartSchema>;

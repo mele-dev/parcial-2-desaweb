@@ -5,6 +5,10 @@ export class ProductRepository extends CrudRepository {
         const bdResponse = await pool.query("SELECT * FROM public.products;");
         return bdResponse.rows;
     }
+    async getHotProducts() {
+        const bdResponse = await pool.query("SELECT * FROM public.products order by product_date desc LIMIT 3;");
+        return bdResponse.rows;
+    }
     async getById(id) {
         const bdResponse = await pool.query("SELECT * FROM public.products WHERE product_id = $1;", [id]);
         return (bdResponse.rowCount ?? 0) ? bdResponse.rows[0] : null;

@@ -8,6 +8,7 @@ export declare const ProductSchema: import("@sinclair/typebox").TObject<{
     enabled: import("@sinclair/typebox").TBoolean;
     category: import("@sinclair/typebox").TString;
     picture: import("@sinclair/typebox").TOptional<import("@sinclair/typebox").TString>;
+    product_date: import("@sinclair/typebox").TString;
 }>;
 export type Product = Static<typeof ProductSchema>;
 //# sourceMappingURL=product.schema.d.ts.map

@@ -56,6 +56,24 @@
                   slot="end"
                 ></ion-input-password-toggle>
               </ion-input>
+
+              <ion-input
+                class="ion-margin-top"
+                fill="outline"
+                label="Repetir Contraseña"
+                label-placement="stacked"
+                type="password"
+                name="repeatPassword"
+                [(ngModel)]="repeatPassword"
+                required
+                maxlength="255"
+                minlength="8"
+                #repeatpassword="ngModel"
+                ><ion-input-password-toggle
+                  slot="end"
+                ></ion-input-password-toggle>
+              </ion-input>
+
               <p class="ion-text-color-danger">
                 {{ idpassword.errors | errors }}
               </p>

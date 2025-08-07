@@ -7,4 +7,5 @@ export interface Product {
   category: string;
   picture?: string;
   enabled: boolean;
+  product_date?: string;
 } 

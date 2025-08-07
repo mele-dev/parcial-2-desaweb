@@ -91,7 +91,7 @@ const cartsRoutes: FastifyPluginAsync = async (
         tags: ["Carts"],
         summary: "Agregar producto al carrito del usuario",
       },
-      onRequest: [fastify.authenticateSuplantation],
+      onRequest: [fastify.authenticateSelf],
     },
     async (request, reply) => {
       const { user_id } = request.params as { user_id: number };
@@ -162,7 +162,7 @@ const cartsRoutes: FastifyPluginAsync = async (
         tags: ["Carts"],
         summary: "Eliminar producto del carrito del usuario",
       },
-      onRequest: [fastify.authenticateSuplantation],
+      onRequest: [fastify.authenticateSelf],
     },
     async (request, reply) => {
       const { user_id, product_id } = request.params as {
@@ -209,7 +209,7 @@ const cartsRoutes: FastifyPluginAsync = async (
         tags: ["Carts"],
         summary: "Actualizar cantidad de un producto en el carrito",
       },
-      onRequest: [fastify.authenticateSuplantation],
+      onRequest: [fastify.authenticateSelf],
     },
     async (request, reply) => {
       const { user_id, product_id } = request.params as {
@@ -285,7 +285,7 @@ const cartsRoutes: FastifyPluginAsync = async (
         description:
           "Actualiza el carrito del usuario para eliminar todos los productos.",
       },
-      onRequest: [fastify.authenticateSuplantation],
+      onRequest: [fastify.authenticateSelf],
     },
     async (request, reply) => {
       const { user_id } = request.params as { user_id: number };
@@ -329,6 +329,7 @@ const cartsRoutes: FastifyPluginAsync = async (
                 Type.Object({
                   cart_id: Type.Integer(),
                   quantity: Type.Integer(),
+                  product_date: Type.String(),
                 }),
               ])
             ),
@@ -401,7 +402,7 @@ const cartsRoutes: FastifyPluginAsync = async (
         description:
           "Procesa la compra del carrito actual del usuario, crea una venta y vacía el carrito.",
       },
-      onRequest: [fastify.authenticateSuplantation],
+      onRequest: [fastify.authenticateSelf],
     },
     async (request, reply) => {
       const { user_id } = request.params as { user_id: number };

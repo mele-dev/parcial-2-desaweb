@@ -18,10 +18,10 @@ const productsRoutes: FastifyPluginAsync = async (
     "/",
     {
       schema: {
-        body: Type.Omit(ProductSchema, ["product_id"]),
+        body: Type.Omit(ProductSchema, ["product_id", "product_date"]),
         response: {
           201: Type.Object({
-            product: ProductSchema,
+            product: Type.Omit(ProductSchema, ["product_date"]),
             message: Type.String(),
           }),
           400: Type.Object({
@@ -143,6 +143,29 @@ const productsRoutes: FastifyPluginAsync = async (
     async (_request, reply) => {
       const productRepo = new ProductRepository();
       const products = await productRepo.getAll();
+
+      if (products.length === 0) {
+        reply.status(204).send();
+      }
+      return reply.status(200).send(products);
+    }
+  );
+
+  fastify.get(
+    "/hotProducts",
+    {
+      schema: {
+        response: {
+          200: Type.Array(ProductSchema),
+        },
+        summary: "Listar los productos que son novedad.",
+        description: "Listado de productos que son novedad.",
+        tags: ["Products"],
+      },
+    },
+    async (_request, reply) => {
+      const productRepo = new ProductRepository();
+      const products = await productRepo.getHotProducts();
 
       if (products.length === 0) {
         reply.status(204).send();

@@ -10,11 +10,13 @@ export const ProductSchema = Type.Object(
     enabled: Type.Boolean({ default: true }),
     category: Type.String({ maxLength: 50 }),
     picture: Type.Optional(Type.String()),
+    product_date: Type.String({ maxLength: 10 }),
   },
   {
     examples: [
       {
         stock: 35,
+        product_date: '2025-08-06',
         description:
           "Bronceador FPS 30 resistente al agua, ideal para todo tipo de piel.",
         name: "Bronceador Solar FPS 30",

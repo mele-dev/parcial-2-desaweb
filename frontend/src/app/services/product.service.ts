@@ -70,6 +70,10 @@ export class ProductService {
     return firstValueFrom(this.http.get<Product[]>(this.apiUrl));
   }
 
+  getHotProducts(): Promise<Product[]> {
+    return firstValueFrom(this.http.get<Product[]>(`${this.apiUrl}/hotProducts`));
+  }
+
   uploadPicture(productName: string, picture: FormData) {
     try {
       productName = productName.replace(/ /g, '-');
